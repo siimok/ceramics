@@ -48,7 +48,7 @@ function pageSeo(page) {
         '@context': 'https://schema.org',
         '@type': 'Organization',
         '@id': `${SITE_URL}/#organization`,
-        name: 'Ahjupotitööstus OÜ',
+        name: 'Ahjupotitööstuse OÜ',
         url: pageUrl('index'),
         email: EMAIL,
         telephone: '+3725012879',
@@ -93,7 +93,7 @@ function emitProductionSeo() {
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="refresh" content="0; url=./${target}">
-    <title>Leht on kolinud | Ahjupotitööstus OÜ</title>
+    <title>Leht on kolinud | Ahjupotitööstuse OÜ</title>
 </head>
 <body>
     <p>Leht on kolinud. <a href="./${target}">Ava uus leht</a>.</p>
@@ -117,7 +117,7 @@ function renderNav(currentPage) {
     return `<nav>
     <div class="container hide-mobile d-lg-block">
         <a href="./">
-            <div class="logo">Ahjupotitööstus OÜ</div>
+            <div class="logo">Ahjupotitööstuse OÜ</div>
         </a>
         ${links}
     </div>
@@ -140,7 +140,7 @@ function renderNav(currentPage) {
 function renderFooter() {
     return `<footer>
     <div class="container">
-        <p>© ${new Date().getFullYear()} OÜ Ahjupotitööstus</p>
+        <p>© <span id="copyright-year">${new Date().getFullYear()}</span> Ahjupotitööstuse OÜ</p>
         <p><a href="mailto:${EMAIL}">${EMAIL}</a></p>
         <p>Registrikood: 10836981</p>
     </div>

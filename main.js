@@ -2,6 +2,10 @@
 // Image paths are relative to the site base (vite.config.js `base`).
 const BASE = import.meta.env.BASE_URL;
 
+// The build-time year is the fallback; keep the footer current without a rebuild.
+const copyrightYear = document.getElementById("copyright-year");
+if (copyrightYear) copyrightYear.textContent = new Date().getFullYear();
+
 const Products = {
     "Kantkoba": "products/kantkoba.png",
     "Külg": "products/kulg.png",
