@@ -85,7 +85,7 @@ function createSlideshow(containerId, altPrefix, slidesData) {
 
         const img = document.createElement('img');
         img.dataset.src = BASE + item.imageUrl;  // loaded when the slide is shown
-        img.alt = [altPrefix, item.title].filter(Boolean).join(". ");
+        img.alt = [item.description ?? altPrefix, item.title].filter(Boolean).join(". ");
 
         const title = document.createElement('div');
         title.classList.add('slide-title');
@@ -181,6 +181,9 @@ createSlideshow("with-images-slideshow", "Piltidega ahjupott", [
 
 
 createSlideshow("glazed-slideshow", "Glasuurpottidest ahi", [
+    { title: "Pottsepp Marko Freirik.", imageUrl: "glazed/marko-freirik-ahi.jpg" },
+    { title: "Pottsepp Ahinik OÜ.", imageUrl: "glazed/ahinik-pliit.jpg", description: "Valgetest glasuurpottidest pliit" },
+    { title: "Pottsepp Kena kolle OÜ.", imageUrl: "glazed/kena-kolle-pliit-2.jpg", description: "Valgetest glasuurpottidest pliit" },
     { title: "Pottsepp Disainikütteseadmed OÜ.", imageUrl: "glazed/27.jpg" },
     { title: "", imageUrl: "glazed/6.jpg" },
     { title: "Pottsepp O. Toom.", imageUrl: "glazed/7.jpg" },
@@ -257,6 +260,11 @@ createSlideshow("unglazed-slideshow", "Lihtpottidest ahi", [
 ]);
 
 createSlideshow("stove-slideshow", "Ahjupottidest pliit", [
+    { title: "Pottsepp Saaremaa Pottsepp OÜ.", imageUrl: "stove/saaremaa-pottsepp-ahi.jpg", description: "Valgetest glasuurpottidest ahi" },
+    { title: "Pottsepp Saaremaa Pottsepp OÜ.", imageUrl: "stove/saaremaa-pottsepp-pliit.jpg" },
+    { title: "Pottsepp Kena kolle OÜ.", imageUrl: "stove/kena-kolle-pliit.jpg" },
+    { title: "Pottsepp Tulevana OÜ.", imageUrl: "stove/tulevana-kamin.jpg", description: "Valgetest glasuurpottidest kamin" },
+    { title: "Pottsepp Koldehunt OÜ.", imageUrl: "stove/koldehunt-pliit.jpg" },
     { title: "", imageUrl: "stove/PL7.jpg" },
     { title: "Pottsepp Leease OÜ.", imageUrl: "stove/PL12.jpg" },
     { title: "", imageUrl: "stove/PL10.jpg" },
