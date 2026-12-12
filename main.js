@@ -71,7 +71,7 @@ createCarousel(Finished, "finished");
 
 
 // altPrefix describes what the photo shows; title (caption) is shown under the image.
-function createSlideshow(containerId, altPrefix, slidesData) {
+function createSlideshow(containerId, altPrefix = "", slidesData = []) {
     const container = document.getElementById(containerId);
     if (!container) return;
     const slidesWrapper = container.querySelector('.slides');
@@ -85,7 +85,7 @@ function createSlideshow(containerId, altPrefix, slidesData) {
 
         const img = document.createElement('img');
         img.dataset.src = BASE + item.imageUrl;  // loaded when the slide is shown
-        img.alt = [item.description ?? altPrefix, item.title].filter(Boolean).join(". ");
+        img.alt = [altPrefix, item.title].filter(Boolean).join(". ");
 
         const title = document.createElement('div');
         title.classList.add('slide-title');
@@ -180,114 +180,9 @@ createSlideshow("with-images-slideshow", "Piltidega ahjupott", [
 ]);
 
 
-createSlideshow("glazed-slideshow", "Glasuurpottidest ahi", [
-    { title: "Pottsepp Marko Freirik.", imageUrl: "glazed/marko-freirik-ahi.jpg" },
-    { title: "Pottsepp Ahinik OÜ.", imageUrl: "glazed/ahinik-pliit.jpg", description: "Valgetest glasuurpottidest pliit" },
-    { title: "Pottsepp Kena kolle OÜ.", imageUrl: "glazed/kena-kolle-pliit-2.jpg", description: "Valgetest glasuurpottidest pliit" },
-    { title: "Pottsepp Disainikütteseadmed OÜ.", imageUrl: "glazed/27.jpg" },
-    { title: "", imageUrl: "glazed/6.jpg" },
-    { title: "Pottsepp O. Toom.", imageUrl: "glazed/7.jpg" },
-    { title: "Pottsepp O. Toom.", imageUrl: "glazed/8.jpg" },
-    { title: "Pottsepp M. Väljamäe.", imageUrl: "glazed/10.jpeg" },
-    { title: "Pottsepp M. Väljamäe.", imageUrl: "glazed/12.jpg" },
-    { title: "Pottsepp Tarmo.", imageUrl: "glazed/G1.jpg" },
-    { title: "", imageUrl: "glazed/G2.jpg" },
-    { title: "Pottsepp M. Väljamäe.", imageUrl: "glazed/15.jpg" },
-    { title: "Pottsepp M. Väljamäe.", imageUrl: "glazed/16.jpg" },
-    { title: "Pottsepp M. Väljamäe.", imageUrl: "glazed/18.jpg" },
-    { title: "Pottsepp M. Väljamäe.", imageUrl: "glazed/19.jpg" },
-    { title: "Pottsepp M. Väljamäe.", imageUrl: "glazed/20.jpg" },
-    { title: "Pottsepp M. Väljamäe.", imageUrl: "glazed/21.jpg" },
-    { title: "Pottsepp M. Ollino.", imageUrl: "glazed/22.jpg" },
-    { title: "", imageUrl: "glazed/23.jpg" },
-    { title: "", imageUrl: "glazed/45.jpg" },
-    { title: "Pottsepp M. Väljamäe.", imageUrl: "glazed/25.jpg" },
-    { title: "Pottsepp T. Pajusalu.", imageUrl: "glazed/34.jpg" },
-    { title: "Pottsepp M. Väljamäe.", imageUrl: "glazed/28.jpg" },
-    { title: "Pottsepp M. Väljamäe.", imageUrl: "glazed/30.jpg" },
-    { title: "Pottsepp M. Väljamäe.", imageUrl: "glazed/32.jpg" },
-    { title: "Pottsepp M. Ollino.", imageUrl: "glazed/33.jpg" },
-    { title: "Pottsepp E. Tisler.", imageUrl: "glazed/G3.jpg" },
-    { title: "Pottsepp M. Ollino.", imageUrl: "glazed/35.jpg" },
-    { title: "Pottsepp P. Rannala.", imageUrl: "glazed/G4.jpg" },
-    { title: "Pottsepp T. Aedviir.", imageUrl: "glazed/37.jpg" },
-    { title: "Pottsepp Lugu.", imageUrl: "glazed/38.jpg" },
-    { title: "Pottsepp T. Pajusalu.", imageUrl: "glazed/39.jpg" },
-    { title: "", imageUrl: "glazed/1.jpg" },
-    { title: "Pottsepp Leease OÜ.", imageUrl: "glazed/41.jpg" },
-    { title: "Pottsepp T. Pajusalu.", imageUrl: "glazed/42.jpg" },
-    { title: "Pottsepp Leease OÜ.", imageUrl: "glazed/43.jpg" },
-    { title: "", imageUrl: "glazed/44.jpg" },
-    { title: "Pottsepp H. Huberg.", imageUrl: "glazed/G5.jpg" },
-    { title: "Pottsepp Rene.", imageUrl: "glazed/A1.jpg" },
-    { title: "Pottsepp Tarmo.", imageUrl: "glazed/A2.jpg" },
-    { title: "Pottsepp Fred Olop.", imageUrl: "glazed/A3.jpg" },
-    { title: "Pottsepp T. Aedviir.", imageUrl: "glazed/A4.jpg" },
-    { title: "Pottsepp T. Aedviir.", imageUrl: "glazed/A5.jpg" },
-    { title: "Pottsepp T. Aedviir.", imageUrl: "glazed/A6.jpg" },
-    { title: "Pottsepp Kodusoe OÜ.", imageUrl: "glazed/A7.jpg" },
-    { title: "Pottsepp Kodusoe OÜ.", imageUrl: "glazed/A8.jpg" },
-    { title: "Pottsepp Kodusoe OÜ.", imageUrl: "glazed/A9.jpg" },
-    { title: "Pottsepp Leease OÜ.", imageUrl: "glazed/A10.jpg" },
-    { title: "Pottsepp M. Ollino.", imageUrl: "glazed/A14.jpg" },
-    { title: "", imageUrl: "glazed/48.jpg" },
-    { title: "", imageUrl: "glazed/49.jpg" },
-    { title: "Pottsepp Leease OÜ.", imageUrl: "glazed/50.jpg" },
-    { title: "Pottsepp Leease OÜ.", imageUrl: "glazed/52.jpg" },
-    { title: "Pottsepp Leease OÜ.", imageUrl: "glazed/53.jpg" },
-    { title: "Pottsepp Leease OÜ.", imageUrl: "glazed/54.jpg" },
-    { title: "Pottsepp Leease OÜ.", imageUrl: "glazed/55.jpg" },
-    { title: "Pottsepp Timo Sepp.", imageUrl: "glazed/60.jpg" },
-    { title: "Pottsepp Sergio ahi OÜ.", imageUrl: "glazed/GLA2.jpg" },
-]);
-
-
-createSlideshow("unglazed-slideshow", "Lihtpottidest ahi", [
-    { title: "Pottsepp M. Väljamäe.", imageUrl: "unglazed/L2.jpg" },
-    { title: "Pottsepp M. Väljamäe.", imageUrl: "unglazed/L3.jpg" },
-    { title: "", imageUrl: "unglazed/L4.jpg" },
-    { title: "Pottsepp M. Väljamäe.", imageUrl: "unglazed/L5.jpg" },
-    { title: "Pottsepp M. Ollino.", imageUrl: "unglazed/L6.jpg" },
-    { title: "Pottsepp Lõõritaja OÜ.", imageUrl: "unglazed/L7.jpg" },
-    { title: "Pottsepp T. Pajusalu.", imageUrl: "unglazed/L8.jpg" },
-    { title: "Pottsepp Disainikütteseadmed OÜ.", imageUrl: "unglazed/L9.jpg" },
-    { title: "Pottsepp Fred Olop.", imageUrl: "unglazed/L10.jpg" },
-    { title: "Pottsepp Kodusoe OÜ.", imageUrl: "unglazed/L11.jpg" },
-    { title: "Pottsepp Kodusoe OÜ.", imageUrl: "unglazed/L12.jpg" },
-    { title: "Pottsepp Kodusoe OÜ.", imageUrl: "unglazed/L13.jpg" },
-    { title: "Pottsepp Leease OÜ.", imageUrl: "unglazed/L14.jpg" },
-    { title: "Pottsepp T. Aedviir.", imageUrl: "unglazed/Z4.jpg" },
-]);
-
-createSlideshow("stove-slideshow", "Ahjupottidest pliit", [
-    { title: "Pottsepp Saaremaa Pottsepp OÜ.", imageUrl: "stove/saaremaa-pottsepp-ahi.jpg", description: "Valgetest glasuurpottidest ahi" },
-    { title: "Pottsepp Saaremaa Pottsepp OÜ.", imageUrl: "stove/saaremaa-pottsepp-pliit.jpg" },
-    { title: "Pottsepp Kena kolle OÜ.", imageUrl: "stove/kena-kolle-pliit.jpg" },
-    { title: "Pottsepp Tulevana OÜ.", imageUrl: "stove/tulevana-kamin.jpg", description: "Valgetest glasuurpottidest kamin" },
-    { title: "Pottsepp Koldehunt OÜ.", imageUrl: "stove/koldehunt-pliit.jpg" },
-    { title: "", imageUrl: "stove/PL7.jpg" },
-    { title: "Pottsepp Leease OÜ.", imageUrl: "stove/PL12.jpg" },
-    { title: "", imageUrl: "stove/PL10.jpg" },
-    { title: "", imageUrl: "stove/PL11.jpg" },
-    { title: "", imageUrl: "stove/PL8.jpg" },
-    { title: "Pottsepp Leease OÜ.", imageUrl: "stove/PL2.jpg" },
-    { title: "", imageUrl: "stove/PL3.jpg" },
-    { title: "", imageUrl: "stove/PL9.jpg" },
-    { title: "Pottsepp R. Lepik.", imageUrl: "stove/PL4.jpg" },
-    { title: "Pottsepp Leease OÜ.", imageUrl: "stove/PL5.jpg" },
-    { title: "Pottsepp Lõõritaja OÜ.", imageUrl: "stove/PL13.jpg" },
-    { title: "", imageUrl: "stove/PL14.jpg" },
-    { title: "", imageUrl: "stove/PL1.jpg" },
-    { title: "Pottsepp T. Aedviir.", imageUrl: "stove/L14.jpg" },
-    { title: "Pottsepp Disainikütteseadmed OÜ.", imageUrl: "stove/P16.jpg" },
-    { title: "Pottsepp Disainikütteseadmed OÜ.", imageUrl: "stove/UUSPL1.jpg" },
-    { title: "Pottsepp Leease OÜ.", imageUrl: "stove/P18.jpg" },
-    { title: "Pottsepp Timo Sepp.", imageUrl: "stove/PL19.jpg" },
-    { title: "", imageUrl: "stove/UUSPL3.jpg" },
-    { title: "Pottsepp Leease OÜ.", imageUrl: "stove/Z1.jpg" },
-    { title: "", imageUrl: "stove/Z2.jpg" },
-    { title: "", imageUrl: "stove/Z3.jpg" },
-]);
+createSlideshow("glazed-slideshow");
+createSlideshow("unglazed-slideshow");
+createSlideshow("stove-slideshow");
 
 /*Mobile menu toggle*/
 

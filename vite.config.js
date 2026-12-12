@@ -2,6 +2,7 @@ import { readdirSync } from 'node:fs'
 import { basename, dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
+import { renderGallery } from './gallery.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
@@ -72,7 +73,8 @@ function siteLayout() {
             order: 'pre',
             handler(html, ctx) {
                 const page = basename(ctx.filename, '.html')
-                return html
+                const pageHtml = page === 'galerii' ? renderGallery(html) : html
+                return pageHtml
                     .replace('<!-- site-nav -->', renderNav(page))
                     .replace('<!-- site-footer -->', renderFooter())
             },
