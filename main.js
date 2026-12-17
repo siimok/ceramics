@@ -1,3 +1,5 @@
+import './consent.js';
+
 
 // Image paths are relative to the site base (vite.config.js `base`).
 const BASE = import.meta.env.BASE_URL;

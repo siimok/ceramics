@@ -143,6 +143,7 @@ function renderFooter() {
         <p>© <span id="copyright-year">${new Date().getFullYear()}</span> Ahjupotitööstuse OÜ</p>
         <p><a href="mailto:${EMAIL}">${EMAIL}</a></p>
         <p>Registrikood: 10836981</p>
+        <p><button type="button" class="cookie-settings-link" data-cc="show-preferencesModal">Küpsiste seaded</button></p>
     </div>
 </footer>`
 }
