@@ -577,6 +577,56 @@ footer > div {
     }
 }
 
+/* Mobile front-page carousels: one large image across the full width, with the arrow
+   buttons laid over its edges instead of taking columns of their own. All three columns
+   share one grid cell; the arrows sit on top at the left and right. */
+@media screen and (max-width: 999px) {
+    .carousel-row {
+        display: grid;
+        align-items: center;
+        max-width: 480px;  /* tablets: keep the image from growing taller than the screen */
+        margin-inline: auto;
+    }
+
+    .carousel-row > * {
+        grid-area: 1 / 1;
+        width: auto;
+    }
+
+    /* The image is inset 30px on each side; the arrows sit at the outer edges,
+       so they overlap the image by about 14px. */
+    .carousel-row > .col-8 {
+        margin-inline: 30px;
+    }
+
+    .carousel-row > .arrow-col {
+        z-index: 1;
+    }
+
+    .carousel-row > .arrow-col:first-child { justify-self: start; }
+    .carousel-row > .arrow-col:last-child { justify-self: end; }
+
+    .carousel-row .arrow-button {
+        background: rgba(255, 255, 255, 0.9);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Partner photos are mostly portrait: fill a 4:5 frame. */
+    .carousel-row .carousel-image {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    /* Product photos vary from tall to wide and must not be cropped. */
+    .carousel-row #products-image-1 {
+        aspect-ratio: 4 / 3;
+        object-fit: contain;
+    }
+}
+
 /*Product section specific styles*/
 
 .arrow-col {
