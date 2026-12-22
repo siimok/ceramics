@@ -13,6 +13,11 @@
     -moz-osx-font-smoothing: grayscale;
 }
 
+/* Anchor links (e.g. galerii.html#pliidid) land below the sticky nav, not under it. */
+html {
+    scroll-padding-top: 60px;
+}
+
 body {
     margin: 0;
     font-family: Arial, sans-serif;
@@ -33,7 +38,8 @@ body {
 
 /* Navbar styling */
 nav {
-    position: relative;
+    position: sticky; /* stays at the top while the page scrolls */
+    top: 0;
     background-color: #f1e6e6;
     color: #343a40; /* White text */
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow for elevation */
