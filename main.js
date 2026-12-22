@@ -18,12 +18,22 @@ const Products = {
     "Sokkel": "products/sokkel.png",
 };
 
+// Partners' work, same photos as in the gallery (gallery.js); thumbnails are sharp enough here.
 const Finished = {
-    "Lihtpotist ahi 1": "finished/lihv-ahi.jpg",
-    "Lihtpotist ahi 2": "finished/lihv-ahi2.jpg",
-    "Valgest glasuurahjupotist ahi 1": "finished/valge-ahi.jpg",
-    "Valgest glasuurahjupotist ahi 2": "finished/valge-ahi-2.jpg",
-    "Valgest glasuurahjupotist pliit": "finished/valge-pliit.jpg",
+    "Pottsepp Marko Freirik. Valge ümarnurkadega glasuurpottahi": "gallery-thumbnails/glazed/marko-freirik-ahi.jpg",
+    "Pottsepp Koldehunt OÜ. Valge kahhelpliit reljeefse taimemustriga": "gallery-thumbnails/stove/koldehunt-pliit.jpg",
+    "Pottsepp Tulevana OÜ. Valge kahhelkamin laia nurgaklaasiga": "gallery-thumbnails/glazed/tulevana-kamin.jpg",
+    "Pottsepp Lõõritaja OÜ. Lihtpottidest ahi ja pliit": "gallery-thumbnails/unglazed/L7.jpg",
+    "Projekteerinud M. Ollino, pottsepp V. Kolla. Valge glasuurpottahi elutoas": "gallery-thumbnails/glazed/40.jpg",
+    "Pottsepp Saaremaa Pottsepp OÜ. Valge ümarnurkadega kahhelahi": "gallery-thumbnails/stove/saaremaa-pottsepp-ahi.jpg",
+    "Projekteerinud M. Ollino, pottsepp V. Kolla. Valge kahhelpliit küpsetusahjuga": "gallery-thumbnails/stove/PL15.jpg",
+    "Pottsepp Kena kolle OÜ. Valge kahhelpliit musta küpsetusahjuga": "gallery-thumbnails/stove/kena-kolle-pliit.jpg",
+    "Pottsepp Disainikütteseadmed OÜ. Lihtpottidest kamin palkmaja elutoas": "gallery-thumbnails/unglazed/L9.jpg",
+    "Pottsepp Saaremaa Pottsepp OÜ. Valge kahhelpliit soemüüriga": "gallery-thumbnails/glazed/saaremaa-pottsepp-pliit.jpg",
+    "Pottsepp O. Toom. Valge glasuurpottahi maalitud kahlitega": "gallery-thumbnails/glazed/7.jpg",
+    "Pottsepp Ahinik OÜ. Valge kahhelpliit messingist piirdega": "gallery-thumbnails/stove/ahinik-pliit.jpg",
+    "Pottsepp Leease OÜ. Valge kahhelpliit messingist käsipuuga": "gallery-thumbnails/stove/PL12.jpg",
+    "Pottsepp Kena kolle OÜ. Valge kahhelpliit roostevabast terasest ahjuustega": "gallery-thumbnails/stove/kena-kolle-pliit-2.jpg",
 }
 
 function createCarousel(dataObj, prefix) {
