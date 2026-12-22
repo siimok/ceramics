@@ -79,6 +79,14 @@ nav a:hover {
     margin-right: 5rem;
     line-height: 60px;
     margin-left: -1rem;
+
+    /* Mobile: no side margins (the container has no padding there) and room for the menu button. */
+    @media screen and (max-width: 999px) {
+        margin: 0 0 0 -1rem;
+        padding: 0 1.25rem;
+        font-size: 1.15rem;
+        white-space: nowrap;
+    }
 }
 
 /* Main content styling */

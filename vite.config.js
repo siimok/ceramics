@@ -123,6 +123,9 @@ function renderNav(currentPage) {
     </div>
 
     <div class="container hide-desktop">
+        <a href="./">
+            <div class="logo">Ahjupotitööstuse OÜ</div>
+        </a>
         <button id="hamburger-button" aria-label="Menüü" aria-expanded="false" aria-controls="mobile-menu">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="30" height="30" aria-hidden="true">
                 <rect x="8" y="12" width="32" height="4" rx="2"/>
