@@ -583,6 +583,7 @@ footer > div {
 @media screen and (max-width: 999px) {
     .carousel-row {
         display: grid;
+        grid-template-columns: minmax(0, 1fr); /* full width, whatever size the photo file is */
         align-items: center;
         max-width: 480px;  /* tablets: keep the image from growing taller than the screen */
         margin-inline: auto;
@@ -620,8 +621,9 @@ footer > div {
         border-radius: 8px;
     }
 
-    /* Product photos vary from tall to wide and must not be cropped. */
-    .carousel-row #products-image-1 {
+    /* Product photos vary from tall to wide and must not be cropped.
+       A class, not the image id: the swipe copy (main.js addSwipe) has no ids. */
+    .carousel-products .carousel-image {
         aspect-ratio: 4 / 3;
         object-fit: contain;
     }
@@ -707,6 +709,18 @@ footer > div {
 
 .slides {
     touch-action: pan-y; /* horizontal swipes go to the slideshow */
+}
+
+/* A swiped photo slides out of view without making the page scroll sideways.
+   Positioned, so the next photo can be laid beside it during a swipe (main.js addSwipe). */
+.slideshow-container,
+.carousel-row {
+    position: relative;
+    overflow-x: clip;
+}
+
+.carousel-row {
+    touch-action: pan-y; /* horizontal swipes go to the carousel */
 }
 
 .slide > img,

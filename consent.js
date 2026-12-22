@@ -39,6 +39,10 @@ function loadGoogleAnalytics() {
 
 function syncAnalyticsConsent() {
     const granted = CookieConsent.acceptedCategory('analytics');
+    // Google's opt-out flag: with it set, an already loaded gtag.js sends nothing at all.
+    // "denied" consent alone still lets it send cookieless pings, so withdrawing consent
+    // must set this too. Accepting again clears it.
+    if (GA_ID) window[`ga-disable-${GA_ID}`] = !granted;
     gtag('consent', 'update', { analytics_storage: granted ? 'granted' : 'denied' });
     if (granted) loadGoogleAnalytics();
 }
