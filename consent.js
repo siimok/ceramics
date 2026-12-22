@@ -2,7 +2,7 @@ import 'vanilla-cookieconsent/dist/cookieconsent.css';
 import * as CookieConsent from 'vanilla-cookieconsent';
 
 // Google Analytics 4 measurement ID, e.g. 'G-XXXXXXXXXX'. Leave empty to disable tracking.
-const GA_ID = '';
+const GA_ID = 'G-E06NBEW6G1';
 
 // Track only the production build: not the dev server and not the GitHub Pages review build.
 const trackingEnabled = Boolean(GA_ID) && import.meta.env.PROD && import.meta.env.BASE_URL === '/';
