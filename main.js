@@ -200,6 +200,19 @@ createSlideshow("glazed-slideshow");
 createSlideshow("unglazed-slideshow");
 createSlideshow("stove-slideshow");
 
+/* Mobile nav over the hero: solid once the hero photo has scrolled up under the nav (see style.css). */
+const siteNav = document.querySelector("nav");
+const heroText = document.querySelector(".hero .hero-text");
+if (siteNav && heroText) {
+    // The paragraph starts right where the photo ends.
+    const updateNav = () => {
+        siteNav.classList.toggle("nav-solid", heroText.getBoundingClientRect().top <= siteNav.offsetHeight);
+    };
+    updateNav();
+    window.addEventListener("scroll", updateNav, { passive: true });
+    window.addEventListener("resize", updateNav);
+}
+
 /*Mobile menu toggle*/
 
 const hamburgerButton = document.getElementById("hamburger-button");
