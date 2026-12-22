@@ -13,6 +13,11 @@
     -moz-osx-font-smoothing: grayscale;
 }
 
+/* Anchor links (e.g. galerii.html#pliidid) land below the sticky nav, not under it. */
+html {
+    scroll-padding-top: 60px;
+}
+
 body {
     margin: 0;
     font-family: Arial, sans-serif;
@@ -33,7 +38,8 @@ body {
 
 /* Navbar styling */
 nav {
-    position: relative;
+    position: sticky; /* stays at the top while the page scrolls */
+    top: 0;
     background-color: #f1e6e6;
     color: #343a40; /* White text */
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow for elevation */
@@ -73,6 +79,14 @@ nav a:hover {
     margin-right: 5rem;
     line-height: 60px;
     margin-left: -1rem;
+
+    /* Mobile: no side margins (the container has no padding there) and room for the menu button. */
+    @media screen and (max-width: 999px) {
+        margin: 0 0 0 -1rem;
+        padding: 0 1.25rem;
+        font-size: 1.15rem;
+        white-space: nowrap;
+    }
 }
 
 /* Main content styling */
@@ -274,6 +288,11 @@ section {
     height: 40px;
     width: 40px;
     padding: 3px;
+    background: transparent;
+    color: #343a40;
+    border: 2px solid currentColor;
+    border-radius: 8px;
+    cursor: pointer;
     margin-right: 10px;
     margin-left: auto;
 }
@@ -283,7 +302,8 @@ section {
     display: none;
     flex-direction: column;
     background-color: #f1e6e6;
-    border: 1px solid black;
+    border: 1px solid #343a40;
+    border-radius: 0 0 0 8px;
     top: 60px;
     right: 0;
     width: 150px;
@@ -353,12 +373,260 @@ footer > div {
 }
 
 .hero-button {
-    padding: 0.75rem 1.5rem;
+    /* The site's one button shape: softly rounded corners, at least 48px tall for touch. */
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 1.6rem;
+    border-radius: 8px;
     background: #343a40;
     color: #fff;
     font-weight: bold;
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.hero-button:hover {
+    background: #1f2326;
+}
+
+.hero-button:focus-visible {
+    outline: 3px solid #343a40;
+    outline-offset: 3px;
+}
+
+/* Mobile hero: a full-screen photo with the title, subtitle and buttons at the bottom;
+   the intro paragraph follows below it as its own block. The desktop layout is unchanged.
+   The row and column wrappers are flattened (display: contents) so all the pieces can be
+   placed in one grid, without duplicating any text in the HTML.
+
+   Accessibility: the text never relies on the photo being dark. A scrim (::after) sits
+   directly behind the text and is at least 70% black there, so even a pure white spot in
+   the photo (the fire) ends up no lighter than #4d4d4d: white text on it is 8.4:1,
+   above the WCAG AA 4.5:1 minimum and the AAA 7:1 level. */
+@media screen and (max-width: 999px) {
+    .hero {
+        display: grid;
+        /* spacer, eyebrow, h1, subtitle, buttons, gap, paragraph */
+        grid-template-rows: 1fr auto auto auto auto 2.5rem auto;
+        padding: 0;
+    }
+
+    .hero > .row,
+    .hero > .row > div {
+        display: contents;
+    }
+
+    /* The photo spans everything above the paragraph and sets the hero height:
+       the screen below the 60px sticky nav. The 1fr spacer takes the leftover space,
+       which pushes the text to the bottom. Decorative, so it is a CSS background. */
+    .hero::before {
+        content: "";
+        grid-row: 1 / 7;
+        grid-column: 1;
+        min-height: calc(100vh - 60px);   /* fallback for older browsers */
+        min-height: calc(100svh - 60px);  /* stays put when the address bar hides */
+        background: url("/hero-mobile.jpg") center / cover no-repeat;
+    }
+
+    /* The scrim behind the text: fades in above the eyebrow, then stays dark. */
+    .hero::after {
+        content: "";
+        grid-row: 2 / 7;
+        grid-column: 1;
+        margin-top: -5rem;
+        background: linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0) 0,
+            rgba(0, 0, 0, 0.7) 5rem,
+            rgba(0, 0, 0, 0.8) 100%
+        );
+    }
+
+    .hero-eyebrow,
+    .hero h1,
+    .hero .hero-subtitle,
+    .hero .hero-buttons {
+        grid-column: 1;
+        position: relative;
+        z-index: 1; /* above the photo and the scrim */
+        margin-left: 1.5rem;
+        margin-right: 1.5rem;
+        color: #fff;
+        text-align: left;
+    }
+
+    .hero-eyebrow {
+        grid-row: 2;
+        margin-top: 0;
+        margin-bottom: 0.75rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+    }
+
+    .hero h1 {
+        grid-row: 3;
+        margin-top: 0;
+        margin-bottom: 0.75rem;
+        font-size: 2.3rem;
+        line-height: 1.15;
+    }
+
+    .hero .hero-subtitle {
+        grid-row: 4;
+        margin-top: 0;
+        margin-bottom: 0;
+        font-size: 1.1rem;
+        font-weight: 400;
+    }
+
+    .hero .hero-buttons {
+        grid-row: 5;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 1.75rem;
+    }
+
+    /* On the photo: main action solid white, the second one outlined. */
+    .hero .hero-button:first-child {
+        background: #fff;
+        color: #343a40;
+    }
+
+    .hero .hero-button:first-child:hover {
+        background: #f1e6e6;
+    }
+
+    .hero .hero-button:last-child {
+        background: transparent;
+        color: #fff;
+        box-shadow: inset 0 0 0 2px #fff;
+    }
+
+    .hero .hero-button:last-child:hover {
+        background: rgba(255, 255, 255, 0.15);
+    }
+
+    /* A visible keyboard focus ring that works on the dark scrim. */
+    .hero .hero-button:focus-visible {
+        outline: 3px solid #fff;
+        outline-offset: 3px;
+    }
+
+    .hero .hero-text {
+        grid-row: 7;
+        grid-column: 1;
+        margin: 0;
+        padding: 2rem 1.5rem 1rem;
+    }
+}
+
+/* Mobile nav over the hero: on pages with a hero the nav starts transparent on top of the
+   photo, with white logo and menu button, and fades to the normal solid bar once the photo
+   has scrolled away (main.js adds .nav-solid). It also turns solid while the menu is open.
+   Without :has() support or JavaScript the nav simply stays solid. */
+@media screen and (max-width: 999px) {
+    nav,
+    nav .logo,
+    #hamburger-button {
+        transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    #hamburger-button svg {
+        fill: currentColor;
+    }
+
+    /* The hero slides up under the sticky nav and fills the whole screen. */
+    body:has(.hero) .hero {
+        margin-top: -60px;
+    }
+
+    /* Darkens the top of the photo so the white logo stays readable on light walls:
+       at least 55% black behind the nav, so the text is 5:1 or better there. */
+    body:has(.hero) .hero::before {
+        min-height: 100vh;
+        min-height: 100svh;
+        background:
+            linear-gradient(to bottom, rgba(0, 0, 0, 0.65) 0, rgba(0, 0, 0, 0.55) 60px, rgba(0, 0, 0, 0) 170px),
+            url("/hero-mobile.jpg") center / cover no-repeat;
+    }
+
+    body:has(.hero) nav:not(.nav-solid):not(:has([aria-expanded="true"])) {
+        background-color: transparent;
+        box-shadow: none;
+
+        .logo {
+            background-color: transparent;
+            color: #fff;
+        }
+
+        #hamburger-button {
+            color: #fff;
+        }
+
+        #hamburger-button:focus-visible {
+            outline: 3px solid #fff;
+            outline-offset: 2px;
+        }
+    }
+}
+
+/* Mobile front-page carousels: one large image across the full width, with the arrow
+   buttons laid over its edges instead of taking columns of their own. All three columns
+   share one grid cell; the arrows sit on top at the left and right. */
+@media screen and (max-width: 999px) {
+    .carousel-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr); /* full width, whatever size the photo file is */
+        align-items: center;
+        max-width: 480px;  /* tablets: keep the image from growing taller than the screen */
+        margin-inline: auto;
+    }
+
+    .carousel-row > * {
+        grid-area: 1 / 1;
+        width: auto;
+    }
+
+    /* The image is inset 30px on each side; the arrows sit at the outer edges,
+       so they overlap the image by about 14px. */
+    .carousel-row > .col-8 {
+        margin-inline: 30px;
+    }
+
+    .carousel-row > .arrow-col {
+        z-index: 1;
+    }
+
+    .carousel-row > .arrow-col:first-child { justify-self: start; }
+    .carousel-row > .arrow-col:last-child { justify-self: end; }
+
+    .carousel-row .arrow-button {
+        background: rgba(255, 255, 255, 0.9);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Partner photos are mostly portrait: fill a 4:5 frame. */
+    .carousel-row .carousel-image {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    /* Product photos vary from tall to wide and must not be cropped.
+       A class, not the image id: the swipe copy (main.js addSwipe) has no ids. */
+    .carousel-products .carousel-image {
+        aspect-ratio: 4 / 3;
+        object-fit: contain;
+    }
 }
 
 /*Product section specific styles*/
@@ -377,7 +645,8 @@ footer > div {
     justify-content: center;
     overflow: hidden;
     padding: 0.5rem;
-    border: 1px solid black;
+    border: 1px solid #343a40;
+    border-radius: 8px;
     background: white;
     cursor: pointer;
 
@@ -440,6 +709,18 @@ footer > div {
 
 .slides {
     touch-action: pan-y; /* horizontal swipes go to the slideshow */
+}
+
+/* A swiped photo slides out of view without making the page scroll sideways.
+   Positioned, so the next photo can be laid beside it during a swipe (main.js addSwipe). */
+.slideshow-container,
+.carousel-row {
+    position: relative;
+    overflow-x: clip;
+}
+
+.carousel-row {
+    touch-action: pan-y; /* horizontal swipes go to the carousel */
 }
 
 .slide > img,
@@ -596,4 +877,29 @@ footer > div {
         margin-top: 4px;
         color: #666;
     }
+}
+
+/*Cookie consent*/
+.cookie-settings-link {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+#cc-main {
+    --cc-font-family: Arial, sans-serif;
+    --cc-btn-border-radius: 8px;
+    --cc-btn-primary-bg: #343a40;
+    --cc-btn-primary-border-color: #343a40;
+    --cc-btn-primary-hover-bg: #1f2326;
+    --cc-btn-primary-hover-border-color: #1f2326;
+    --cc-btn-secondary-bg: #f1e6e6;
+    --cc-btn-secondary-border-color: #f1e6e6;
+    --cc-btn-secondary-hover-bg: #e4d3d3;
+    --cc-btn-secondary-hover-border-color: #e4d3d3;
+    --cc-toggle-on-bg: #343a40;
 }
